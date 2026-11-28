@@ -15,10 +15,10 @@ Issue #151 settled on 27 Nov 2026 that the projector shows the nominations live.
 
 **Non-Goals:**
 
-- Showing seats, such as «4 de 7». The issue asks for the names, the title and the count of names.
+- Showing seats, such as «4 de 7». The issue asks for the names, the title and the count of names, and no decision covers seats (UNCONFIRMED, see the question on seats).
 - Changing who may be elected or how a result is computed.
 - Editing the candidates of a prepared ballot. The mesa cannot do that today and the issue does not ask for it.
-- Discarding a prepared draft round. See the open question on discarding.
+- A new control that discards a prepared draft round. The issue assumes one exists and none does. See the question on discarding a prepared ballot.
 - The roster search itself (#150), the on-demand views and settings (#149), and the screen split (#148).
 - Nominations for decisions. A decision keeps today's behavior.
 
@@ -71,7 +71,7 @@ All under the moderator bearer token. Each write takes `lockAssembly`, the lock 
 - Each name is exactly one of `participantId` or `label`, as in #150. Both or neither is a `422`.
 - A write is refused with `409` while a round is `open` and once the assembly is `completed`, with the same messages `createRound` uses. A write during `closed` is allowed, because `createRound` allows it.
 - A linked name goes through the same eligibility check as #150, extracted to a free function so `NominationsService` does not import `VotingService`. It refuses a delegate of another assembly, one who went home, the regional secretary and one already on the list. It allows a disabled delegate.
-- A typed name is checked for blank and for a duplicate, comparing resolved names case-insensitively as the ballot does. The list holds at most 40 names, the ballot's limit, so «Preparar papeleta» cannot fail on a list the server accepted.
+- A typed name is checked for blank and for a duplicate, comparing resolved names case-insensitively (UNCONFIRMED, see the question on list limits). The list holds at most 40 names (UNCONFIRMED, see the question on list limits).
 - A write that changes anything emits `nominations.changed` after the commit (D6).
 
 ### D3. The list ends in three places
@@ -94,7 +94,7 @@ The ballot's candidates are the ones the form sends to `createRound`, as today. 
 
 It returns null unless all of these hold, in this order.
 
-1. The assembly is `lobby_closed` or `in_progress`.
+1. The assembly is `lobby_closed` or `in_progress` (UNCONFIRMED, see the question on entry still open).
 2. No round is `open` or `closed`.
 3. No on-demand view is in effect.
 4. A source below yields at least one name and a title.
@@ -203,7 +203,8 @@ Mismatches between the issue and the current code.
 - #76 says a prepared vote does not replace the shown result. The issue replaces the result at the first name. This change treats the names being built as separate from preparing a vote, and keeps the result up for a runoff until a candidate is added.
 - No control discards a prepared draft. `resetBallotForm` runs only after `createRound`, no «Descartar» exists, and the only discarded draft is a runoff dropped by annulment (`round.runoff_discarded`). The issue assumes the mesa can discard.
 - A draft round cannot lose candidates once prepared. Only a runoff from the 3rd vote on takes `addCandidate` and `removeCandidate`, and `lockCandidateDraft` refuses the first and second runoff. The issue's «Desempate shows the candidates who continue» can therefore show names only from the 3rd vote on.
-- `createRound` refuses until entry is closed, but the mesa form takes names before that. A write to the list must work then, so it does not follow `createRound`'s entry check. Only the projector waits for entry to close.
+- `createRound` refuses until entry is closed, but the mesa form takes names before that. A write to the list must work then, so it does not follow `createRound`'s entry check. Whether the projector waits for entry to close is UNCONFIRMED. The issue says the first name switches the projector and names no entry condition.
+- The issue's discard criterion assumes a control that discards a prepared ballot. The code has none, so the criterion is covered here only for the list (D3) and is UNCONFIRMED for a prepared draft round.
 - `useAssembly.ts` refreshes on a fixed list of events. `nominations.changed` is not in it.
 - `apps/api/src/realtime/README.md` says the public state carries names only while the lobby is open. The nominating view adds a second case, candidate names, with no vote state.
 - The code holds no check that keeps the regional secretary's name off a typed candidate. She is a voter and not an option today, so a typed name equal to hers goes through.
@@ -212,7 +213,7 @@ Mismatches between the issue and the current code.
 
 - [The form and the list diverge when two mesa tabs edit] → The server is the one list, the form renders the response, and the lock serializes writes. A duplicate is a `422`.
 - [A missed notice leaves the projector on old names] → HTTP recovery on connect and the existing poll. A test runs with no socket.
-- [The mesa types a long list before closing entry and the projector stays on the lobby] → Intended. The block waits for entry to close, and the list is already on the server.
+- [The mesa types a long list before closing entry and the projector stays on the lobby] → UNCONFIRMED. The list is already on the server, and the projector shows it once the product owner decides whether entry gates it.
 - [An old prepared ballot with an older list shadows a new one] → The list wins over a draft round, and the latest draft round wins over earlier ones.
 - [A 40-name list does not fit on the screen] → The view lays names out in columns and a test checks 40 names with no scroll. Paging is not added.
 - [Two lanes edit `voting.service.ts`] → The new logic lives in `NominationsService` and `nominations-rules.ts`. `voting.service.ts` changes `publicState`, `moderatorAssembly`, `createRound` and `completeAssembly`, each by a few lines.
@@ -223,4 +224,14 @@ One Prisma migration creates the two tables and the partial unique index. No bac
 
 ## Open Questions
 
-The UNCONFIRMED items above are returned as questions to the product owner. The change does not build the affected behavior until each is answered.
+Each UNCONFIRMED item is returned to the product owner. The spec states the recommended behavior so the tests and tasks have a target. The affected tasks (1.1, 3.1) build that recommendation and change with the answer. Docs in group 4 state an item as a rule only after it is answered.
+
+- **Discarding a prepared ballot.** The issue asks that the projector return to the flow when the mesa discards a ballot without opening it. The code has no control that discards a prepared draft round. Recommendation: this change covers discarding the list only, and a control for a prepared round is a separate issue.
+- **Entry still open.** The issue says the first name switches the projector and names no entry condition. Recommendation: show the nominations on the first name whatever the entry state. The alternative keeps the lobby until entry closes.
+- **List limits.** The 40-name limit and the case-insensitive duplicate check mirror the ballot's current behavior. No decision backs them. Recommendation: keep them so «Preparar papeleta» cannot fail on an accepted list.
+- **Seats.** The issue asks for title, names and count. No decision says whether a commission's seat count appears. Recommendation: leave it out.
+- **Missing title.** Recommendation: show nothing until the list has a title.
+- **Emptied list.** Recommendation: when the last name is removed, return to what the flow shows.
+- **A covering view.** Recommendation: an on-demand view already up when the first name arrives stays.
+- **When a «Desempate» takes the screen.** Recommendation: when the mesa adds the first new candidate.
+- **Wording.** «1 nominado» and «Descartar» are not given by the issue.

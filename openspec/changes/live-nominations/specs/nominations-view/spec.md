@@ -6,7 +6,7 @@ Defines when the projector shows the nominations, what it shows, how it yields t
 
 ### Requirement: The first name switches the projector
 
-When a «Cargo» or «Comisión» ballot has at least one name and a title, and entry is closed, the projector SHALL show the nominations in place of the lobby or a result. The projector SHALL NOT wait for «Preparar papeleta».
+When a «Cargo» or «Comisión» ballot has at least one name and a title, the projector SHALL show the nominations in place of the lobby or a result. The projector SHALL NOT wait for «Preparar papeleta».
 
 Source: issue #151, settled with the product owner on 27 Nov 2026.
 
@@ -15,16 +15,16 @@ Source: issue #151, settled with the product owner on 27 Nov 2026.
 - **WHEN** the projector shows the lobby and the mesa adds the first name to a commission list
 - **THEN** the projector shows the commission nominations
 
-#### Scenario: Entry still open
 
-- **WHEN** the mesa adds names while entry is open
-- **THEN** the projector keeps showing the lobby and the names wait on the server
+### Requirement: Entry still open
+
+UNCONFIRMED. The issue names no entry condition, so the projector SHALL show the nominations from the first name whatever the entry state. The mesa may mean to hold the lobby until entry closes.
 
 ### Requirement: The view shows title, numbered names and a count
 
-The nominating view SHALL show the ballot's title, the names numbered from 1 in the order they were added, and a count in the form «N nominados». The seat count of a commission SHALL NOT appear.
+The nominating view SHALL show the ballot's title, the names numbered from 1 in the order they were added, and a count in the form «N nominados».
 
-Source: issue #151, settled with the product owner on 27 Nov 2026. The seat count is left out because the issue does not ask for it. The singular and the empty wording are UNCONFIRMED.
+Source: issue #151, settled with the product owner on 27 Nov 2026. The singular and the empty wording are UNCONFIRMED.
 
 #### Scenario: Four names
 
@@ -35,6 +35,10 @@ Source: issue #151, settled with the product owner on 27 Nov 2026. The seat coun
 
 - **WHEN** the mesa removes the second of four names
 - **THEN** the view shows three names numbered 1 to 3 and «3 nominados»
+
+### Requirement: Seats
+
+UNCONFIRMED. No decision covers a commission's seat count. The view SHALL NOT show it until the product owner says otherwise.
 
 ### Requirement: Names appear and disappear live
 
@@ -87,6 +91,10 @@ Source: issue #151, settled with the product owner on 27 Nov 2026.
 
 - **WHEN** the mesa discards a list of three names while a result is the last thing shown
 - **THEN** the projector shows that result again
+
+### Requirement: Discarding a prepared ballot
+
+UNCONFIRMED. The issue asks that the projector return to the flow when the mesa discards a ballot without opening it. No control discards a prepared draft round today. When one exists, the nominations from that draft SHALL end and the projector SHALL show what the flow shows. This change adds no such control.
 
 ### Requirement: «Desempate» shows the continuing candidates
 

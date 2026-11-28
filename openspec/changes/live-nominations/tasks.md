@@ -1,6 +1,6 @@
 ## 1. Tests first: pure rules
 
-- [ ] 1.1 Add `apps/api/test/unit/nominations-rules.spec.ts`. Cover the entry state, an open or closed round, an on-demand view, the three sources and their priority, a runoff with and without an added candidate, a repeat draft, the latest draft, an empty list, a decision list, and a completed assembly
+- [ ] 1.1 Add `apps/api/test/unit/nominations-rules.spec.ts`. Cover the entry state, an open or closed round, an on-demand view, the three sources and their priority, a runoff with and without an added candidate, a repeat draft, the latest draft, an empty list, a decision list, and a completed assembly. Items marked UNCONFIRMED in the spec are tested as the recommended behavior and change with the product owner's answer
 - [ ] 1.2 Add property tests for the same file. Numbers are 1 to N in order, the count equals the names, and the result is null whenever a round is open or closed
 - [ ] 1.3 Implement `apps/api/src/voting/nominations-rules.ts` so these pass
 
@@ -16,7 +16,7 @@
 
 ## 3. Tests first: web
 
-- [ ] 3.1 Add `tests/e2e/mocked/nominations.spec.ts`. Cover names appearing and disappearing with numbers closing up, the count, the first name switching from the lobby and from a shown result, entry still open, the vote taking over, an on-demand view coming and going, a reload recovering the list, a socket-free recovery, a «Desempate» with and without an added candidate, the discard, and 40 names fitting without a scroll
+- [ ] 3.1 Add `tests/e2e/mocked/nominations.spec.ts`. Cover names appearing and disappearing with numbers closing up, the count, the first name switching from the lobby and from a shown result, entry still open, the vote taking over, an on-demand view coming and going, a reload recovering the list, a socket-free recovery, a «Desempate» with and without an added candidate, the list discard, and 40 names fitting without a scroll
 - [ ] 3.2 Extend the mesa form tests in `tests/e2e/mocked/` for adding, removing and discarding through the API, and for the regional secretary missing from the picker
 - [ ] 3.3 Add the nominating view to `Proyector.vue` and the strings to `apps/web/src/locale/es.ts`
 - [ ] 3.4 Add `nominations.changed` to the refresh events in `useAssembly.ts`

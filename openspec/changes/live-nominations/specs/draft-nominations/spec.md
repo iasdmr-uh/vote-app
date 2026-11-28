@@ -17,19 +17,23 @@ Source: issue #151, settled with the product owner on 27 Nov 2026.
 
 ### Requirement: Names are added and removed one at a time
 
-The mesa SHALL add a name as a delegate picked from the roster or as typed text, and SHALL remove any name. Each name SHALL be exactly one of the two. A name already on the list, compared case-insensitively by its resolved text, SHALL be refused. The list SHALL hold at most 40 names.
+The mesa SHALL add a name as a delegate picked from the roster or as typed text, and SHALL remove any name. Each name SHALL be exactly one of the two.
 
-Source: issue #151 for adding and removing, and issue #150 for the two kinds of name. The 40 limit is the ballot's existing limit, so «Preparar papeleta» cannot fail on an accepted list.
-
-#### Scenario: Duplicate
-
-- **WHEN** «Daniel» is on the list and the mesa types «daniel»
-- **THEN** the system refuses the name and the list does not change
+Source: issue #151 for adding and removing, and issue #150 for the two kinds of name.
 
 #### Scenario: Both kinds at once
 
 - **WHEN** a request carries both a delegate and a typed text
 - **THEN** the system refuses it as invalid
+
+### Requirement: List limits
+
+UNCONFIRMED. No decision backs these limits. A name already on the list, compared case-insensitively by its resolved text, SHALL be refused, and the list SHALL hold at most 40 names. Both mirror the ballot's current behavior, so «Preparar papeleta» cannot fail on an accepted list.
+
+#### Scenario: Duplicate
+
+- **WHEN** «Daniel» is on the list and the mesa types «daniel»
+- **THEN** the system refuses the name and the list does not change
 
 ### Requirement: The regional secretary is never nominated
 
