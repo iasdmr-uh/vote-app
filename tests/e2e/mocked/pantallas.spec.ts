@@ -49,6 +49,8 @@ test('la mesa abre en Votación con una Asamblea activa', async ({ page, api }) 
   await page.goto('/moderator')
 
   await expect(page).toHaveURL(/\/moderator\/voting$/)
+  const toggle = page.getByRole('button', { name: 'Menú' })
+  if (await toggle.isVisible()) await toggle.click()
   await expect(menu(page).getByRole('link', { name: 'Votación' })).toHaveAttribute('aria-current', 'page')
 })
 

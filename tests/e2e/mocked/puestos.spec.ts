@@ -1,4 +1,4 @@
-import { expect, test } from './api-fixture'
+import { expect, openMesaScreen, test } from './api-fixture'
 
 // Puestos del organigrama (#46): the mesa chooses the puesto of a cargo (M25) and can add a departamento.
 
@@ -60,9 +60,9 @@ test('la mesa elige el puesto de un cargo, ve los electos en gris y agrega un de
   })
 
   await page.goto('/moderator')
-  await page.getByRole('link', { name: 'Asistencia' }).click()
+  await openMesaScreen(page, 'Asistencia')
   await expect(page.getByText('Delegado Sintético')).toBeVisible()
-  await page.getByRole('link', { name: 'Votación' }).click()
+  await openMesaScreen(page, 'Votación')
   await expect(page.getByLabel('Nombre del cargo')).toHaveCount(0)
   const trigger = page.getByRole('button', { name: 'Puesto' })
   await trigger.click()

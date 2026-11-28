@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test'
-import { expect, test } from './api-fixture'
+import { expect, openMesaScreen, test } from './api-fixture'
 
 // Decisions (#42): A favor / En contra or options, approved with mayoría simple or 3/4 of the habilitados.
 
@@ -30,9 +30,9 @@ test('la mesa prepara una decisión A favor / En contra con 3/4 y otra con opcio
   })
 
   await page.goto('/moderator')
-  await page.getByRole('link', { name: 'Asistencia' }).click()
+  await openMesaScreen(page, 'Asistencia')
   await expect(page.getByText('Delegado Sintético')).toBeVisible()
-  await page.getByRole('link', { name: 'Votación' }).click()
+  await openMesaScreen(page, 'Votación')
   await expect(page.getByRole('radiogroup', { name: '¿Qué se vota?' }).getByRole('radio')).toHaveText(['Cargo', 'Comisión', 'Decisión'])
   await page.getByRole('radio', { name: 'Decisión' }).click()
   await page.getByLabel('Decisión', { exact: true }).fill('Presupuesto 2027')
