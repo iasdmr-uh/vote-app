@@ -10,7 +10,7 @@ import { useAssembly } from './useAssembly'
 const {
   loading, error, notice, state, code, moderatorToken, moderatorAuthState, assemblyId, qrImage, printingActa, completedAssemblies,
   liveAssembly, assemblyStatus, lobbyStatus, round, eligibleVotes, request, requestFile, isUnauthorized, refresh, setBrowsingActas, selectAssembly,
-  recoverActiveAssembly, rememberJoinCode,
+  recoverActiveAssembly, rememberJoinCode, settleMesaRoute,
 } = useAssembly()
 
 const moderationConfirmation = ref<{ title: string; consequence: string; warning?: string; label: string; path: string; method: string; body?: unknown; reasonLabel?: string; reasonPlaceholder?: string; typedConfirmation?: string; onSuccess?: (result: any) => void | Promise<void> } | null>(null)
@@ -560,6 +560,7 @@ async function signInModerator() {
     error.value = ''
     await recoverActiveAssembly()
     if (assemblyId.value) void refresh()
+    else settleMesaRoute()
   } catch (e) {
     const message = (e as Error).message
     state.value = null
