@@ -22,5 +22,6 @@ test('el aviso Asamblea creada no muestra el código de ingreso y el QR sigue di
   await expect(notice).toHaveText('Asamblea creada.')
   await expect(notice).not.toContainText(joinCode)
   await expect(notice).not.toContainText('Código de ingreso')
+  await page.getByRole('link', { name: 'Asistencia' }).click()
   await expect(page.locator('.qr-panel img')).toBeVisible()
 })
