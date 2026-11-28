@@ -84,7 +84,9 @@ test('la mesa prepara una comisión escribiendo los candidatos y cuántos integr
   })
 
   await page.goto('/moderator')
+  await page.getByRole('link', { name: 'Asistencia' }).click()
   await expect(page.getByText('Delegado Sintético')).toBeVisible()
+  await page.getByRole('link', { name: 'Votación' }).click()
   await page.getByRole('radio', { name: 'Comisión', exact: true }).click()
   await expect(page.getByText('Nombramiento')).toHaveCount(0)
   await expect(page.getByText('Secretaría validó esta comisión')).toHaveCount(0)
@@ -137,7 +139,7 @@ test('la mesa ve cuántos votaron y faltan, sin marcar a cada persona, también 
     }
   })
 
-  await page.goto('/moderator')
+  await page.goto('/moderator/attendance')
   const summary = page.locator('.attendance-summary')
   await expect(summary).toContainText('2 votaron')
   await expect(summary).toContainText('1 falta')
@@ -160,10 +162,13 @@ test('la mesa ve cuántos votaron y faltan, sin marcar a cada persona, también 
   const jonasOut = page.locator('.out-of-room li', { hasText: 'Jonás Amitai' })
   await expect(jonasOut).toBeVisible()
   await expect(jonasOut.getByRole('button', { name: 'Regresar a la sala' })).toHaveCount(0)
+  await page.getByRole('link', { name: 'Proyector' }).click()
   await expect(page.getByRole('button', { name: 'Presentar oficiales' })).toHaveCount(0)
+  await page.getByRole('link', { name: 'Votación' }).click()
   await page.getByRole('button', { name: 'Cerrar votación' }).click()
   await page.getByRole('dialog').getByRole('button', { name: 'Cerrar votación' }).click()
   await expect(page.getByText('VOTACIÓN CERRADA', { exact: true })).toBeVisible()
+  await page.getByRole('link', { name: 'Asistencia' }).click()
   await expect(page.locator('.mesa-person-list').getByRole('img')).toHaveCount(0)
   await expect(summary).toContainText('2 votaron')
   await expect(summary).not.toContainText('falta')
@@ -172,7 +177,9 @@ test('la mesa ve cuántos votaron y faltan, sin marcar a cada persona, también 
   await expect(page.locator('.mesa-person-list li', { hasText: 'Pedro Luna' }).getByRole('button', { name: 'Habilitar' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Nuevo código' })).toBeVisible()
   await expect(jonasOut.getByRole('button', { name: 'Regresar a la sala' })).toBeVisible()
+  await page.getByRole('link', { name: 'Proyector' }).click()
   await expect(page.getByRole('button', { name: 'Presentar oficiales' })).toBeVisible()
+  await page.getByRole('link', { name: 'Asistencia' }).click()
   await page.getByLabel('Acciones para Luis Mejía').click()
   await expect(luisMenu.getByRole('button', { name: 'Reconectar dispositivo' })).toBeVisible()
   await expect(luisMenu.getByRole('button', { name: 'Inhabilitar' })).toBeVisible()
@@ -205,7 +212,7 @@ test('la mesa no ve acciones sobre la lista mientras una votación está abierta
     }
   })
 
-  await page.goto('/moderator')
+  await page.goto('/moderator/attendance')
   await expect(page.locator('.mesa-person-list li', { hasText: 'Ana Reyes' })).toBeVisible()
   const ana = page.locator('.mesa-person-list li', { hasText: 'Ana Reyes' })
   await expect(page.getByLabel('Acciones para Ana Reyes')).toHaveCount(0)
@@ -241,7 +248,9 @@ test('moderador ejecuta el cierre de una papeleta mediante acción confirmada', 
 
   await page.goto('/moderator')
   await expect(page.locator('.brand')).toContainText('Asamblea de prueba')
+  await page.getByRole('link', { name: 'Asistencia' }).click()
   await expect(page.getByText('Delegado Sintético')).toBeVisible()
+  await page.getByRole('link', { name: 'Votación' }).click()
   await expect(page.getByText('VOTACIÓN ABIERTA', { exact: true })).toBeVisible()
   await page.getByRole('button', { name: 'Cerrar votación' }).click()
   await expect(page.getByRole('dialog')).toContainText('Dejará de aceptar votos.')
@@ -368,13 +377,15 @@ test('moderador finaliza la Asamblea explícitamente y el panel queda en modo de
     }
   })
 
-  await page.goto('/moderator')
+  await page.goto('/moderator/assembly')
   await expect(page.locator('.brand')).toContainText('Asamblea de prueba')
   await expect(page.getByRole('button', { name: 'Finalizar Asamblea…' })).toBeDisabled()
 
+  await page.getByRole('link', { name: 'Votación' }).click()
   await page.getByRole('button', { name: 'Cerrar votación' }).click()
   await page.getByRole('dialog').getByRole('button', { name: 'Cerrar votación' }).click()
   await expect(page.getByText('Acción registrada.')).toBeVisible()
+  await page.getByRole('navigation', { name: 'Pantallas de la mesa' }).getByRole('link', { name: 'Asamblea' }).click()
   await expect(page.getByRole('button', { name: 'Finalizar Asamblea…' })).toBeEnabled()
 
   await page.getByRole('button', { name: 'Finalizar Asamblea…' }).click()
@@ -384,6 +395,7 @@ test('moderador finaliza la Asamblea explícitamente y el panel queda en modo de
   await expect(completedStatus.getByText('Asamblea finalizada', { exact: true })).toBeVisible()
   await expect(completedStatus).toContainText('2026')
   await expect(page.getByRole('button', { name: /Finalizar Asamblea/ })).toHaveCount(0)
+  await page.getByRole('link', { name: 'Votación' }).click()
   await expect(page.getByRole('button', { name: 'Preparar papeleta' })).toHaveCount(0)
   await expect(page.getByRole('button', { name: 'Publicar conteo' })).toHaveCount(0)
   const steps = page.getByRole('list', { name: 'Pasos de la mesa' }).getByRole('listitem')
@@ -465,7 +477,7 @@ test('con otra Asamblea activa, la mesa abre un acta pendiente, la cierra sin bo
     }
   })
 
-  await page.goto('/moderator')
+  await page.goto('/moderator/assembly')
   await expect(page.locator('.brand').getByText('Asamblea en curso', { exact: true })).toBeVisible()
   await page.getByRole('button', { name: 'Ver actas pendientes' }).click()
   await page.getByRole('button', { name: 'Abrir acta y borrado' }).click()
@@ -479,6 +491,7 @@ test('con otra Asamblea activa, la mesa abre un acta pendiente, la cierra sin bo
 
   await page.getByRole('button', { name: 'Volver a la Asamblea activa' }).click()
   await expect(page.locator('.brand').getByText('Asamblea en curso', { exact: true })).toBeVisible()
+  await page.getByRole('link', { name: 'Asistencia' }).click()
   await expect(page.getByText('Código: LIVE-CODE')).toBeVisible()
   expect(deleteCalls).toBe(0)
 })
@@ -557,6 +570,7 @@ test('moderador recupera la Asamblea activa en una pestaña nueva y puede reabri
   await page.getByRole('button', { name: 'Continuar' }).click()
   await expect(page.getByText('Se recuperó la Asamblea activa: Asamblea recuperada.')).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Crear Asamblea' })).toHaveCount(0)
+  await page.getByRole('link', { name: 'Asistencia' }).click()
   await expect(page.getByText('El código de ingreso no está disponible en este dispositivo.')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Reconectar dispositivo' })).toBeHidden()
   await page.getByLabel('Acciones para Delegado Sintético').click()
@@ -610,7 +624,7 @@ test('durante una votación abierta la mesa ve la limpieza pendiente sin poder r
     }
   })
 
-  await page.goto('/moderator')
+  await page.goto('/moderator/assembly')
   const panel = page.getByRole('alert').filter({ hasText: 'Limpieza del secreto del voto pendiente' })
   await expect(panel).toBeVisible()
   await expect(panel.getByRole('button', { name: 'Reintentar limpieza' })).toHaveCount(0)
@@ -678,7 +692,7 @@ test('moderador ve la limpieza pendiente aunque se actualice el estado y puede r
   })
 
   await page.clock.install()
-  await page.goto('/moderator')
+  await page.goto('/moderator/assembly')
   const panel = page.getByRole('alert').filter({ hasText: 'Limpieza del secreto del voto pendiente' })
   await expect(panel).toBeVisible()
   await refreshByPolling(page)
@@ -748,7 +762,7 @@ test('la mesa retira a alguien de la sala, lo ve en Fuera de la sala y lo regres
     }
   })
 
-  await page.goto('/moderator')
+  await page.goto('/moderator/attendance')
   await expect(page.getByText('Fuera de la sala')).toHaveCount(0)
   await page.getByLabel('Acciones para Eliseo Safat').click()
   await page.getByRole('button', { name: 'Retirar de la sala' }).click()
@@ -783,20 +797,23 @@ test('la mesa ve la línea de quórum, en rojo sin quórum, y el aviso al abrir 
     }
   })
 
-  await page.goto('/moderator')
+  await page.goto('/moderator/attendance')
   const line = page.locator('.room-line')
   await expect(line).toHaveText('En sala 3 de 4 · quórum 3')
   await expect(line).not.toHaveClass(/quorum-warning/)
+  await page.getByRole('link', { name: 'Votación' }).click()
   await page.getByRole('button', { name: 'Abrir votación' }).click()
   await expect(page.getByRole('dialog')).not.toContainText('Sin quórum')
   await page.getByRole('dialog').getByRole('button', { name: 'Cancelar' }).click()
 
   room = { present: 2, accredited: 4, quorum: 3 }
   await page.reload()
+  await page.getByRole('link', { name: 'Asistencia' }).click()
   await expect(line).toContainText('En sala 2 de 4 · quórum 3')
   await expect(line).toContainText('Sin quórum')
   await expect(line).toHaveClass(/quorum-warning/)
   await expect(line).toHaveCSS('color', 'rgb(156, 51, 41)')
+  await page.getByRole('link', { name: 'Votación' }).click()
   await page.getByRole('button', { name: 'Abrir votación' }).click()
   await expect(page.getByRole('dialog').getByRole('alert')).toContainText('Sin quórum')
   await page.getByRole('dialog').getByRole('button', { name: 'Abrir votación' }).click()
@@ -822,6 +839,7 @@ test('la mesa cuenta a quien votó y salió en la base, y solo marca como pendie
 
   await page.goto('/moderator')
   await expect(page.locator('.vote-progress')).toContainText('de 3 ya votaron')
+  await page.getByRole('link', { name: 'Asistencia' }).click()
   const summary = page.locator('.attendance-summary')
   await expect(summary).toContainText('2 votaron')
   await expect(summary).toContainText('1 falta')
@@ -854,7 +872,7 @@ test('la mesa inhabilita y habilita entre votaciones: badge gris y «N inhabilit
     }
   })
 
-  await page.goto('/moderator')
+  await page.goto('/moderator/attendance')
   const summary = page.locator('.attendance-summary')
   await expect(summary).toContainText('1 votó')
   await expect(summary).not.toContainText('falta')

@@ -60,7 +60,9 @@ test('la mesa elige el puesto de un cargo, ve los electos en gris y agrega un de
   })
 
   await page.goto('/moderator')
+  await page.getByRole('link', { name: 'Asistencia' }).click()
   await expect(page.getByText('Delegado Sintético')).toBeVisible()
+  await page.getByRole('link', { name: 'Votación' }).click()
   await expect(page.getByLabel('Nombre del cargo')).toHaveCount(0)
   const trigger = page.getByRole('button', { name: 'Puesto' })
   await trigger.click()
