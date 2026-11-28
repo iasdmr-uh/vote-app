@@ -493,7 +493,7 @@ async function createAssembly() {
     sessionStorage.setItem('assemblyId', result.assemblyId)
     rememberJoinCode(result.joinCode)
     qrImage.value = await QRCode.toDataURL(result.joinUrl || `${window.location.origin}/?join=${encodeURIComponent(result.joinCode)}`, { width: 300, margin: 2 })
-    notice.value = es.moderator.notices.assemblyCreated(result.joinCode)
+    notice.value = es.moderator.notices.assemblyCreated()
     created = true
   } catch (e) { error.value = (e as Error).message }
   finally { loading.value = false }
