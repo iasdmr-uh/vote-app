@@ -63,8 +63,9 @@ export async function openMesa(browser: Browser, assemblyName: string, period?: 
   if (period) await mesa.getByLabel('Periodo').fill(period)
   await mesa.getByRole('button', { name: 'Crear Asamblea', exact: true }).click()
   const created = mesa.locator('.notice.success')
-  await expect(created).toContainText('Código de ingreso:')
-  const joinCode = (await created.innerText()).match(/Código de ingreso:\s*(\S+)/)![1]
+  await expect(created).toHaveText('Asamblea creada.')
+  const joinCode = (await mesa.evaluate(() => localStorage.getItem('assemblyJoinCode')))!
+  expect(joinCode).toBeTruthy()
   const assemblyId = (await mesa.evaluate(() => sessionStorage.getItem('assemblyId')))!
   expect(assemblyId).toBeTruthy()
   return { mesa, joinCode, assemblyId }

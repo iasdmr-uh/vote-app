@@ -265,7 +265,7 @@ export const es = {
       logDownloaded: 'Se descargó el registro.',
       dataDeleted: 'Se borraron los datos de la Asamblea. Al apagar, sigue el cierre de la guía del técnico.',
       dataDeletedNoVacuum: 'Se borraron los datos de la Asamblea, pero la compactación de la base no terminó. Al apagar, sigue el cierre de la guía del técnico para borrarla por completo.',
-      assemblyCreated: (code: string) => `Asamblea creada. Código de ingreso: ${code}`,
+      assemblyCreated: () => 'Asamblea creada.',
     },
     prompts: {
       firstName: 'Corrige el nombre del participante:',
