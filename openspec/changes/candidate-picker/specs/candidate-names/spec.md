@@ -33,7 +33,7 @@ Source: design, to meet the requirement that every screen shows the current name
 
 ### Requirement: Name edits after the assembly starts
 
-The mesa SHALL be able to edit a delegate's first and last name at any time before the assembly completes, except while a vote is open, so a rename reaches results and the acta. The refusal that blocks name edits once the assembly is in progress or the delegate has voted SHALL apply to take-out only and SHALL NOT apply to name edits.
+The mesa SHALL be able to edit a delegate's first and last name at any time before the assembly completes, except while a vote is open, so a rename reaches results and the acta. The refusal that blocks name edits once the assembly is in progress or the delegate has voted SHALL apply to setting the status `removed` only and SHALL NOT apply to name edits. Take-out SHALL keep refusing only while a vote is open.
 
 Source: issue #150, which expects an edit in «Asistencia» to update every ballot, result and acta, and the open-vote rule recorded in the project memory of 8 Nov 2026.
 

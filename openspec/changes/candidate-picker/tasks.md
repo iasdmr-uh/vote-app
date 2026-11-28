@@ -23,8 +23,8 @@
 - [ ] 3.4 Failing integration test in `apps/api/test/integration/vote-secrecy.spec.ts`: with a linked candidate who also voted, `anonymous_votes` and `participations` have no new column and the close still unlinks the votes
 - [ ] 3.5 Failing integration test: the operator log entry for a pick keeps the name it had, after a rename
 - [ ] 3.6 Emit `round.state` after a rename commits in `patchParticipant`
-- [ ] 3.7 Failing service tests in `apps/api/test/unit/room.spec.ts`: a name edit of a delegate who voted is accepted while the assembly is in progress with no open round, is refused with a 409 while a round is open, and take-out stays refused once the assembly is in progress
-- [ ] 3.8 Change `patchParticipant` so name edits are refused only while a round is open, and the in-progress and has-voted refusal applies to take-out only
+- [ ] 3.7 Failing service tests in `apps/api/test/unit/room.spec.ts`: a name edit of a delegate who voted is accepted while the assembly is in progress with no open round, is refused with a 409 while a round is open, and setting status `removed` stays refused once the assembly is in progress
+- [ ] 3.8 Change `patchParticipant` so name edits are refused only while a round is open, and the in-progress and has-voted refusal applies to status `removed` only
 
 ## 4. Data deletion
 
