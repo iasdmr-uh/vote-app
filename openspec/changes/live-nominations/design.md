@@ -94,7 +94,7 @@ The ballot's candidates are the ones the form sends to `createRound`, as today. 
 
 It returns null unless all of these hold, in this order.
 
-1. The assembly is `lobby_closed` or `in_progress` (UNCONFIRMED, see the question on entry still open).
+1. The assembly is `lobby_open`, `lobby_closed` or `in_progress`. Entry state does not matter (UNCONFIRMED, see the question on entry still open).
 2. No round is `open` or `closed`.
 3. No on-demand view is in effect.
 4. A source below yields at least one name and a title.
@@ -213,7 +213,7 @@ Mismatches between the issue and the current code.
 
 - [The form and the list diverge when two mesa tabs edit] → The server is the one list, the form renders the response, and the lock serializes writes. A duplicate is a `422`.
 - [A missed notice leaves the projector on old names] → HTTP recovery on connect and the existing poll. A test runs with no socket.
-- [The mesa types a long list before closing entry and the projector stays on the lobby] → UNCONFIRMED. The list is already on the server, and the projector shows it once the product owner decides whether entry gates it.
+- [The mesa types names while entry is still open and the projector leaves the lobby QR] → UNCONFIRMED. The recommendation shows the nominations whatever the entry state, so the lobby gives way at the first name. The product owner may decide that entry gates the view.
 - [An old prepared ballot with an older list shadows a new one] → The list wins over a draft round, and the latest draft round wins over earlier ones.
 - [A 40-name list does not fit on the screen] → The view lays names out in columns and a test checks 40 names with no scroll. Paging is not added.
 - [Two lanes edit `voting.service.ts`] → The new logic lives in `NominationsService` and `nominations-rules.ts`. `voting.service.ts` changes `publicState`, `moderatorAssembly`, `createRound` and `completeAssembly`, each by a few lines.
