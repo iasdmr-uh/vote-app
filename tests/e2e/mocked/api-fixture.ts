@@ -75,3 +75,9 @@ export const test = base.extend<{ api: MockApi }>({
 })
 
 export { expect } from '@playwright/test'
+
+export async function openMesaScreen(page: Page, name: string) {
+  const toggle = page.getByRole('button', { name: 'Menú' })
+  if (await toggle.isVisible() && (await toggle.getAttribute('aria-expanded')) !== 'true') await toggle.click()
+  await page.getByRole('navigation', { name: 'Pantallas de la mesa' }).getByRole('link', { name, exact: true }).click()
+}

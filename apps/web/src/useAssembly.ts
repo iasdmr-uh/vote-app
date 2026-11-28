@@ -2,6 +2,7 @@ import { computed, ref } from 'vue'
 import QRCode from 'qrcode'
 import { io, type Socket } from 'socket.io-client'
 import { es } from './locale/es'
+import { defaultMesaScreen, mesaScreenOf, mesaScreenPath, type MesaScreen } from './mesa-screens'
 import type { ConnectionCount, Presentation, PublicState } from './types'
 
 const API = import.meta.env.VITE_API_URL || 'http://localhost:3000/api/v1'
@@ -47,6 +48,7 @@ const POLL_WHILE_DISCONNECTED_MS = 7_000
 const POLL_WHILE_CONNECTED_MS = 30_000
 
 const role = computed(() => route.value.startsWith('/moderator') ? 'moderator' : route.value.startsWith('/projector') ? 'projector' : 'participant')
+const mesaScreen = computed(() => role.value === 'moderator' ? mesaScreenOf(route.value) : null)
 const assemblyStatus = computed(() => state.value?.assembly?.status || state.value?.status || 'preparing')
 const lobbyStatus = computed(() => state.value?.assembly?.lobbyStatus || (state.value?.lobbyStatus === 'open' || assemblyStatus.value === 'lobby_open' ? 'lobby_open' : 'lobby_closed'))
 const round = computed(() => state.value?.currentRound)
@@ -81,6 +83,23 @@ function go(path: string) {
   error.value = ''
   notice.value = ''
   void refresh()
+}
+
+function goMesaScreen(screen: MesaScreen) {
+  const path = mesaScreenPath(screen)
+  if (route.value === path) return
+  history.pushState({}, '', path)
+  route.value = path
+  error.value = ''
+  notice.value = ''
+}
+
+function settleMesaRoute() {
+  if (role.value !== 'moderator' || mesaScreenOf(route.value)) return
+  const live = Boolean(assemblyId.value && state.value?.assembly && assemblyStatus.value !== 'completed')
+  const path = mesaScreenPath(defaultMesaScreen(live))
+  history.replaceState({}, '', path)
+  route.value = path
 }
 
 function openProjectorWindow() {
@@ -271,6 +290,7 @@ async function loadState() {
       if (seq !== stateLoadSeq) return
       state.value = normalizeState(moderatorState)
       moderatorAuthState.value = 'authenticated'
+      settleMesaRoute()
       void loadAssemblyLists().catch(() => undefined)
       sessionStorage.setItem('moderatorToken', moderatorToken.value)
       error.value = ''
@@ -315,6 +335,7 @@ async function loadState() {
       }
     } finally { syncing.value = false }
     if (assemblyId.value) await refresh()
+    else if (moderatorAuthState.value === 'authenticated') settleMesaRoute()
   }
 }
 
@@ -438,6 +459,11 @@ function startAssembly() {
   document.addEventListener('fullscreenchange', syncProjectorFullscreen)
   window.addEventListener('popstate', () => {
     const nextRoute = window.location.pathname
+    if (role.value === 'moderator' && nextRoute.startsWith('/moderator')) {
+      route.value = nextRoute
+      settleMesaRoute()
+      return
+    }
     if (nextRoute.startsWith('/moderator')) {
       moderatorAuthState.value = moderatorToken.value ? 'validating' : 'unauthenticated'
       state.value = null
@@ -469,8 +495,8 @@ export function useAssembly() {
     origin, route, loading, syncing, error, notice, state, code, firstName, lastName, sessionToken, sessionAssemblyId, pendingJoinCode,
     moderatorToken, moderatorAuthState, assemblyId, selectedOptions, reviewingVote, voteSubmitting, qrImage, realtimeActive, realtimeConnected, phoneOnline,
     projectorFullscreen, printingActa, completedAssemblies, liveAssembly, browsingActas,
-    role, assemblyStatus, lobbyStatus, round, totalParticipants, eligibleVotes, connectionCount, completionTime, ballotMaxChoices, projectorJoinUrl,
-    go, openProjectorWindow, request, requestFile, isUnauthorized, handleParticipantUnauthorized, clearParticipantSession, normalizeState, refresh,
+    role, mesaScreen, assemblyStatus, lobbyStatus, round, totalParticipants, eligibleVotes, connectionCount, completionTime, ballotMaxChoices, projectorJoinUrl,
+    go, goMesaScreen, settleMesaRoute, openProjectorWindow, request, requestFile, isUnauthorized, handleParticipantUnauthorized, clearParticipantSession, normalizeState, refresh,
     setBrowsingActas, selectAssembly, loadAssemblyLists, recoverActiveAssembly, rememberJoinCode, refreshQr, formatDateTime,
     syncRealtime, startAssembly, stopAssembly,
   }

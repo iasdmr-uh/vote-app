@@ -1,4 +1,4 @@
-import { expect, test, type MockApi } from './api-fixture'
+import { expect, openMesaScreen, test, type MockApi } from './api-fixture'
 
 const assembly = '/moderator/assemblies/synthetic-assembly'
 
@@ -69,11 +69,13 @@ test('the mesa adds the regional secretary to a tied 4th vote, sees the larger b
 
   expect(requests[0]?.[0]).toBe('POST')
   expect(requests[0]?.[2]).toEqual({ firstName: 'Marta', lastName: 'Regional' })
-  await expect(page.locator('.qr-panel')).toContainText('Ingreso de Marta Regional')
   await expect(ballot.locator('.regional-secretary')).toContainText('Marta Regional vota en esta ronda')
   await expect(ballot.locator('.regional-secretary')).toContainText('11')
+  await openMesaScreen(page, 'Asistencia')
+  await expect(page.locator('.qr-panel')).toContainText('Ingreso de Marta Regional')
   await expect(page.locator('.regional-secretary-row')).toContainText('Marta Regional')
   await expect(page.locator('.regional-secretary-row').getByRole('button', { name: 'Reconectar dispositivo' })).toHaveCount(0)
+  await openMesaScreen(page, 'Votación')
 
   await ballot.getByRole('button', { name: 'Quitar a la secretaría regional' }).click()
   await expect(ballot.getByRole('button', { name: 'Agregar a Marta Regional' })).toBeVisible()
@@ -186,6 +188,7 @@ test('the mesa sees the regional secretary in the list and takes them out withou
     leftParticipants: secretary.status === 'left' ? [{ id: 'p9', firstName: 'Nahúm', lastName: 'Safat' }] : [],
   }))
 
+  await openMesaScreen(page, 'Asistencia')
   const row = page.locator('.regional-secretary-row')
   await expect(row).toContainText('Marta Regional')
   await expect(row).toContainText('Secretario regional')

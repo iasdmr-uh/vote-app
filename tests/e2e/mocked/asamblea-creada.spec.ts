@@ -1,4 +1,4 @@
-import { expect, test } from './api-fixture'
+import { expect, openMesaScreen, test } from './api-fixture'
 
 const joinCode = 'SyntheticJoinCode0123456789abcdefghijklmnop'
 
@@ -22,5 +22,6 @@ test('el aviso Asamblea creada no muestra el código de ingreso y el QR sigue di
   await expect(notice).toHaveText('Asamblea creada.')
   await expect(notice).not.toContainText(joinCode)
   await expect(notice).not.toContainText('Código de ingreso')
+  await openMesaScreen(page, 'Asistencia')
   await expect(page.locator('.qr-panel img')).toBeVisible()
 })

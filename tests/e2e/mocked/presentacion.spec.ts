@@ -244,7 +244,7 @@ test('la mesa presenta los oficiales: activa, pasa con flechas y termina', async
     }
   })
 
-  await page.goto('/moderator')
+  await page.goto('/moderator/projector')
   const bar = page.getByRole('region', { name: 'Presentar oficiales' })
   await bar.getByRole('button', { name: 'Presentar oficiales' }).click()
   await expect(bar.locator('.presentation-slide')).toHaveText('Portada · 1/3')
