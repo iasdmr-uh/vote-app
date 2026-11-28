@@ -47,17 +47,6 @@ Source: issue #149 says the switch controls «the current vote». Reading it as 
 - **WHEN** the mesa chose «Ver conteo» on one vote and the next vote's result is shown
 - **THEN** the projector starts on the view the setting names
 
-### Requirement: Votes with no result view
-
-A vote that has only a count to show, such as a vote that sends candidates to a runoff, SHALL show the count whatever the switch and the setting say.
-
-Source: current behavior of the result slide, kept so the room never sees an empty result. Not a new product rule.
-
-#### Scenario: Runoff vote
-
-- **WHEN** the setting is result and the vote did not settle its election
-- **THEN** the projector shows the count
-
 ### Requirement: No counts before the result is shown
 
 The state sent to any screen SHALL carry a vote's counts only once its result is shown. The switch SHALL NOT change that.

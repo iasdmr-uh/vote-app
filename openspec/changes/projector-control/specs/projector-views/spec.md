@@ -35,9 +35,11 @@ Source: issue #149, settled 27 Nov 2026.
 
 The lobby view SHALL show every name in the room in alphabetical order, in pages that turn by themselves. It SHALL show no «+ N más» line, and it SHALL show each name in full.
 
-The room means everyone in the assembly except people who went home and the regional secretary.
+The room means everyone in the assembly except people who went home.
 
-Source: issue #149, settled 27 Nov 2026. The regional secretary is left out because the product owner asked on 27 Nov 2026 that the secretary not be eligible, and `docs/scope.md` section 9 already lists names without the secretaría regional.
+Source: issue #149, settled 27 Nov 2026.
+
+UNCONFIRMED. The issue does not say whether the regional secretary, who joins only for a persistent tie, appears in the lobby. This spec follows the issue's words, so the secretary is listed while in the room. See the open question.
 
 #### Scenario: 45 people with 20 per page
 
@@ -52,8 +54,8 @@ Source: issue #149, settled 27 Nov 2026. The regional secretary is left out beca
 
 #### Scenario: Regional secretary present
 
-- **WHEN** the regional secretary is in the assembly
-- **THEN** the lobby does not list them and the total does not count them
+- **WHEN** the regional secretary is in the room
+- **THEN** the lobby lists them like everyone else. UNCONFIRMED.
 
 ### Requirement: Alphabetical order
 
@@ -85,9 +87,9 @@ Source: issue #149, settled 27 Nov 2026.
 
 ### Requirement: «Presentes»
 
-«Presentes» SHALL list everyone in the room except people who went home, disabled delegates included, in alphabetical order, in pages that turn by themselves. It SHALL show no sign of who is disabled and no sign of who voted. The regional secretary SHALL NOT appear.
+«Presentes» SHALL list everyone in the room except people who went home, disabled delegates included, in alphabetical order, in pages that turn by themselves. It SHALL show no sign of who is disabled and no sign of who voted.
 
-Source: issue #149, settled 27 Nov 2026, and the secretary request above.
+Source: issue #149, settled 27 Nov 2026.
 
 #### Scenario: Disabled delegate
 

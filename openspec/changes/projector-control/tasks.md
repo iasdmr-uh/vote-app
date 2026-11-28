@@ -16,13 +16,15 @@
 - [ ] 2.3 Failing integration tests: `openRound` clears the view in its transaction, and a view request issued after the open is refused
 - [ ] 2.4 Failing integration tests: with auto-clear on, `publicState(now)` shows the view before expiry and none at expiry, `clearIfExpired` clears and emits once, and startup clears an already expired view
 - [ ] 2.5 Failing integration tests: the QR view goes up with entry closed and entry stays closed, «Quitar» is idempotent, and the slide endpoint is refused unless «Oficiales» is up
-- [ ] 2.6 Failing integration tests: `participants` is present for the lobby and for «Presentes», absent while a round is open or closed, alphabetical, excludes `left`, `removed` and the regional secretary, includes a disabled delegate, and carries no id, status or participation field
+- [ ] 2.6 Failing integration tests: `participants` is present for the lobby and for «Presentes», absent while a round is open or closed, alphabetical, excludes `left` and `removed`, includes a disabled delegate, and carries no id, status or participation field
 - [ ] 2.7 Failing integration tests: «Electos» and «Decisiones» content in `publicState` matches 1.4 and 1.5 over real rows, and no content is sent for a view that is not in effect
 - [ ] 2.8 Failing service tests with a `Proxy` gateway stub: every write emits `projector.changed` once, after commit, with only the view name
 - [ ] 2.9 Failing integration tests: the display endpoint is refused until the round's result is shown, applies only to its round, and no state carries counts before the result is shown
 - [ ] 2.10 Add the Prisma migration for `projector_controls` with its row per existing assembly, the presentation copy and the column drops, then regenerate the client
 - [ ] 2.11 Add `ProjectorService`, the DTOs, the controller routes, the gateway method and the startup rearm. Remove `POST /moderator/presentation`, `PresentationService` and `presentation.state`
 - [ ] 2.12 Update `apps/api/test/integration/presentation.spec.ts` to the new view and slide endpoints
+- [ ] 2.12a Update the tests that name the removed pieces, failing first where behavior changes. `test/support/providers.ts`, `test/unit/connection-state.spec.ts` (controller constructor), `test/unit/di-smoke.spec.ts` (route list), `test/unit/layers.spec.ts` (drop the `voting.service.ts -> presentation.service.ts` edge), `test/integration/open-vote-guards.spec.ts` (the lock now covers `closed` as well), `tests/e2e/mocked/presentacion.spec.ts` and `tests/e2e/real-stack/presentation.spec.ts`
+- [ ] 2.12b Failing tests for the operator log: `projector.view_changed` appears in the mesa log and the CSV, auto-clear rows carry their reason, `presentation.changed` rows already stored still render, `projector.settings_changed` stays out. Update `test/unit/operator-log.spec.ts` and `test/integration/operator-log.spec.ts`
 - [ ] 2.13 Failing vote secrecy test in `vote-secrecy.spec.ts` style: no `projector` payload or notice holds a selection, token, session id or participation mark
 
 ## 3. Web

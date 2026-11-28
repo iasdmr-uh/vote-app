@@ -108,7 +108,7 @@ Each write takes `lockAssembly`, the same lock `openRound` takes, so a view cann
 
 `participants` is included only when the effective view is the lobby or `present`. It is never included while a round is open or closed, which keeps the rule in `apps/api/src/realtime/README.md`. The names carry no id, no participation state and no disabled mark.
 
-The people query is `status = 'active'` and `is_regional_secretary = false`, the same room that `countInRoom` counts. Disabled delegates stay in. People who went home (`left`) and removed people are out.
+The people query is `status = 'active'`. Disabled delegates stay in. People who went home (`left`) and removed people are out. Whether the regional secretary is listed is an open question. The query follows the issue's words and includes them until the product owner answers.
 
 `electedGroups` reads, per election root, whether the seats are filled and the settling round is `published`. A committee needs `memberCount` elected, an office needs one. The members keep their `seat_order`. Elections order by the root round's `opened_at`.
 
@@ -137,13 +137,18 @@ The projector takes `serverTime` from each state response and keeps `offset = se
 
 ### D8. The vote display
 
-`voteDisplay` stores the mesa's choice for one round. The projector uses it only when `roundId` equals the current round, so a new vote starts from `after_close` by construction. Alternation counts from the round's `published_at`. A vote that has no result view shows the count, as today's `resultSlide` returning null does.
+`voteDisplay` stores the mesa's choice for one round. The projector uses it only when `roundId` equals the current round, so a new vote starts from `after_close` by construction. Alternation counts from the round's `published_at`. What a vote with no result view shows is an open question, see Findings.
 
 The mesa switch moves from the projector window to «Votación» and writes through the display endpoint. Writing it emits `projector.changed`.
 
 ### D9. Operator log
 
-Putting a view up, taking it down, and changing settings write audit events (`projector.view_changed`, `projector.settings_changed`) with the view name and the setting values. Auto-clear writes `projector.view_changed` with `reason: 'auto_clear'`. Whether these appear in the mesa log is UNCONFIRMED. Until then they are audit rows outside `LOGGED_ACTIONS`, so the CSV does not change.
+Today `presentation.changed` is in the operator log catalogue, so the mesa log and its CSV show each slideshow start and stop. Removing the endpoint must not drop that history.
+
+- `projector.view_changed` joins the catalogue and `LOGGED_ACTIONS`, kind «Resultados», with the view name. It replaces `presentation.changed` for new rows. Auto-clear writes it with `reason: 'auto_clear'`.
+- `presentation.changed` stays in the catalogue so rows already written keep showing.
+- `projector.settings_changed` is an audit row outside `LOGGED_ACTIONS`, because nothing says the mesa log should show settings. UNCONFIRMED.
+- The CSV gains the new rows, so its tests change.
 
 ### D10. Vote secrecy
 
@@ -173,6 +178,7 @@ Mismatches between the issue and the current code.
 - The slideshow state has no clock, so «Oficiales» has no expiry today.
 - «Electos» in the issue needs a complete election with a published result. The code's notion of official is `official_results.registered_at`, set by «Agregar a oficiales». The two differ for an election that is complete and published but not yet registered.
 - The mesa state exposes no projector settings, and no setting exists in the schema.
+- The projector shows the count when a vote has no result view, such as one that sends candidates to a runoff. The issue does not say what the switch and the settings do for such a vote. UNCONFIRMED, and the change builds no rule for it.
 - The projector shows the entry QR only inside the lobby view, so it cannot show it with entry closed.
 
 ## Risks / Trade-offs
