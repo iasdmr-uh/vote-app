@@ -90,7 +90,7 @@ Runoff additions from the 3rd vote on keep the existing refusal of someone alrea
 
 The name is read live, so no data is rewritten when a delegate is renamed. After the transaction commits, `patchParticipant` emits `round.state` for each round that has an option linked to that delegate, in addition to the `participant.updated` it emits today. Clients already refetch authoritative state on `round.state`.
 
-Name edits are refused today once the assembly is `in_progress` or the delegate has voted, so a rename can only reach draft ballots. Issue #150 expects a rename to reach results and the acta. Whether to relax that refusal is UNCONFIRMED. The resolver works either way.
+Name edits are refused today once the assembly is `in_progress` or the delegate has voted, which would stop a rename from reaching results and the acta. Issue #150 expects it to reach them, so `patchParticipant` accepts a name edit whenever no round is open and still refuses it while one is. The existing refusal stays for take-out. The resolver reads the name live either way.
 
 ### D6. A delegate who goes home stays a candidate
 

@@ -17,13 +17,14 @@
 
 ## 3. Names follow the roster
 
-- [ ] 3.1 Failing integration spec `apps/api/test/integration/candidate-names.spec.ts`: rename a linked delegate, then read mesa, public and participant state, counts, `final` and `continuing`, the official result, the positions chart and the explanation, and each shows the new name
+- [ ] 3.1 Failing integration spec `apps/api/test/integration/candidate-names.spec.ts`: with the assembly in progress, rename a linked delegate who voted, then read mesa, public and participant state, counts, `final` and `continuing`, the official result, the positions chart and the explanation, and each shows the new name
 - [ ] 3.2 Failing service test: a rename emits `round.state` once for each round with a linked candidate, with no name in the payload
 - [ ] 3.3 Failing unit test in `apps/api/test/unit/realtime.spec.ts`: no payload that carries options includes a delegate or session id
 - [ ] 3.4 Failing integration test in `apps/api/test/integration/vote-secrecy.spec.ts`: with a linked candidate who also voted, `anonymous_votes` and `participations` have no new column and the close still unlinks the votes
 - [ ] 3.5 Failing integration test: the operator log entry for a pick keeps the name it had, after a rename
 - [ ] 3.6 Emit `round.state` after a rename commits in `patchParticipant`
-- [ ] 3.7 Resolve the open question on name edits after the assembly starts, then adjust `patchParticipant` and its tests only as decided
+- [ ] 3.7 Failing service tests in `apps/api/test/unit/room.spec.ts`: a name edit of a delegate who voted is accepted while the assembly is in progress with no open round, is refused with a 409 while a round is open, and take-out stays refused once the assembly is in progress
+- [ ] 3.8 Change `patchParticipant` so name edits are refused only while a round is open, and the in-progress and has-voted refusal applies to take-out only
 
 ## 4. Data deletion
 
